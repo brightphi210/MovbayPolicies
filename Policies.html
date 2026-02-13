@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movbay – Legal Documents</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #0D0F1A;
+      --bg: #F5F6FA;
+      --surface: #FFFFFF;
+      --accent: #2563EB;
+      --accent-light: #EFF4FF;
+      --accent-mid: #BFCFFF;
+      --muted: #6B7280;
+      --border: #E5E7EB;
+      --radius: 16px;
+      --shadow: 0 4px 24px rgba(13,15,26,0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.7;
+    }
+
+    /* ── TOP NAV ─────────────────────────────── */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      color: var(--accent);
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-icon {
+      width: 32px; height: 32px;
+      background: var(--accent);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+    }
+    .logo-icon svg { fill: white; }
+    .topbar-label {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 400;
+      letter-spacing: 0.3px;
+    }
+    .print-btn {
+      display: flex; align-items: center; gap: 6px;
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .print-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── HERO ─────────────────────────────────── */
+    .hero {
+      background: linear-gradient(135deg, var(--accent) 0%, #1d4ed8 60%, #1e3a8a 100%);
+      padding: 80px 32px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 100px;
+      padding: 6px 14px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800;
+      color: white;
+      margin-bottom: 12px;
+      letter-spacing: -1px;
+    }
+    .hero p {
+      color: rgba(255,255,255,0.75);
+      font-size: 16px;
+      max-width: 480px;
+      margin: 0 auto 32px;
+      font-weight: 300;
+    }
+    .hero-meta {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .hero-meta-item {
+      text-align: center;
+      color: rgba(255,255,255,0.6);
+      font-size: 12px;
+    }
+    .hero-meta-item strong {
+      display: block;
+      color: white;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    /* ── TABS ─────────────────────────────────── */
+    .tabs-wrapper {
+      max-width: 900px;
+      margin: -24px auto 0;
+      padding: 0 24px;
+      position: relative;
+      z-index: 10;
+    }
+    .tabs {
+      display: flex;
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 6px;
+      gap: 4px;
+      box-shadow: var(--shadow), 0 0 0 1px var(--border);
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 12px 20px;
+      border: none;
+      background: transparent;
+      border-radius: 10px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.25s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 4px 12px rgba(37,99,235,0.35);
+    }
+    .tab-btn:not(.active):hover {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    /* ── CONTENT ──────────────────────────────── */
+    .content-wrapper {
+      max-width: 900px;
+      margin: 32px auto 80px;
+      padding: 0 24px;
+    }
+    .doc-panel { display: none; }
+    .doc-panel.active { display: block; }
+
+    /* Table of contents */
+    .toc {
+      background: var(--accent-light);
+      border: 1px solid var(--accent-mid);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin-bottom: 40px;
+    }
+    .toc-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 6px 20px;
+    }
+    .toc a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 0;
+      transition: opacity 0.2s;
+    }
+    .toc a:hover { opacity: 0.7; }
+    .toc a::before {
+      content: '';
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Document sections */
+    .doc-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(13,15,26,0.04);
+    }
+    .section {
+      padding: 36px 40px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section:last-child { border-bottom: none; }
+
+    .section-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px; height: 28px;
+      background: var(--accent);
+      color: white;
+      border-radius: 7px;
+      font-family: 'Syne', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .section h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 14px;
+      letter-spacing: -0.3px;
+    }
+    .section p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 12px;
+      font-weight: 300;
+    }
+    .section p:last-child { margin-bottom: 0; }
+
+    .subsection { margin-top: 20px; }
+    .subsection h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    ul.list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0;
+    }
+    ul.list li {
+      font-size: 15px;
+      color: var(--muted);
+      padding: 6px 0 6px 22px;
+      position: relative;
+      font-weight: 300;
+      border-bottom: 1px solid var(--border);
+    }
+    ul.list li:last-child { border-bottom: none; }
+    ul.list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 14px;
+      width: 7px; height: 7px;
+      border-radius: 2px;
+      background: var(--accent-mid);
+    }
+
+    .highlight-box {
+      background: var(--accent-light);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      padding: 16px 20px;
+      margin: 16px 0;
+      font-size: 14px;
+      color: var(--ink);
+      font-weight: 400;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Contact card */
+    .contact-card {
+      background: linear-gradient(135deg, #1e3a8a, var(--accent));
+      border-radius: var(--radius);
+      padding: 36px 40px;
+      color: white;
+      margin-top: 8px;
+    }
+    .contact-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .contact-card p {
+      color: rgba(255,255,255,0.75);
+      font-size: 14px;
+      margin-bottom: 20px;
+      font-weight: 300;
+    }
+    .contact-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 8px;
+      padding: 10px 16px;
+      color: white;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    .contact-link:hover { background: rgba(255,255,255,0.25); }
+
+    /* Footer */
+    .doc-footer {
+      text-align: center;
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .doc-footer strong { color: var(--ink); }
+
+    @media (max-width: 600px) {
+      .hero { padding: 60px 20px 48px; }
+      .section { padding: 28px 24px; }
+      .toc { padding: 20px; }
+      .tabs-wrapper { padding: 0 16px; }
+      .content-wrapper { padding: 0 16px; }
+      .hero-meta { gap: 20px; }
+    }
+
+    @media print {
+      .topbar, .tabs-wrapper, .print-btn { display: none; }
+      .doc-panel { display: block !important; }
+      .hero { background: white; color: var(--ink); padding: 20px; }
+      .hero h1, .hero p, .hero-badge, .hero-meta-item, .hero-meta-item strong { color: var(--ink) !important; }
+      body { background: white; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP NAR -->
+<nav class="topbar">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+    </div>
+    Movbay
+  </div>
+  <span class="topbar-label">Legal Documents</span>
+  <button class="print-btn" onclick="window.print()">
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+    Print / Save PDF
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">📄 Official Legal Documentation</div>
+  <h1>Movbay Legal Docs</h1>
+  <p>Transparency and trust at the core of everything we do. Read our Privacy Policy and User Agreement below.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><strong>February 13, 2025</strong>Effective Date</div>
+    <div class="hero-meta-item"><strong>v1.0</strong>Document Version</div>
+    <div class="hero-meta-item"><strong>English</strong>Language</div>
+    <div class="hero-meta-item"><strong>Global</strong>Jurisdiction</div>
+  </div>
+</section>
+
+<!-- TABS -->
+<div class="tabs-wrapper">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('privacy', this)">
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Privacy Policy
+    </button>
+    <button class="tab-btn" onclick="switchTab('eula', this)">
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      End User License Agreement
+    </button>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="content-wrapper">
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!--               PRIVACY POLICY                   -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div id="privacy" class="doc-panel active">
+
+    <div class="toc">
+      <div class="toc-title">Table of Contents</div>
+      <div class="toc-grid">
+        <a href="#pp-1">1. Introduction</a>
+        <a href="#pp-2">2. Information We Collect</a>
+        <a href="#pp-3">3. How We Use Your Information</a>
+        <a href="#pp-4">4. Sharing Your Information</a>
+        <a href="#pp-5">5. Data Retention</a>
+        <a href="#pp-6">6. Data Security</a>
+        <a href="#pp-7">7. Your Rights</a>
+        <a href="#pp-8">8. Children's Privacy</a>
+        <a href="#pp-9">9. Third-Party Links</a>
+        <a href="#pp-10">10. Policy Changes</a>
+        <a href="#pp-11">11. Contact Us</a>
+      </div>
+    </div>
+
+    <div class="doc-card">
+
+      <!-- 1 -->
+      <div class="section" id="pp-1">
+        <div class="section-number">1</div>
+        <h2>Introduction</h2>
+        <p>Welcome to <strong>Movbay</strong>. This Privacy Policy explains how Movbay ("we," "us," or "our") collects, uses, discloses, and safeguards your information when you use our mobile application and related services (collectively, "the App").</p>
+        <p>By accessing or using Movbay, you acknowledge that you have read, understood, and agree to be bound by this Privacy Policy. If you do not agree, please discontinue use of the App immediately.</p>
+        <div class="highlight-box">
+          We are committed to protecting your personal information and your right to privacy. Your trust is our highest priority.
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="section" id="pp-2">
+        <div class="section-number">2</div>
+        <h2>Information We Collect</h2>
+        <p>We collect information that you provide directly, information collected automatically when you use the App, and information from third parties.</p>
+
+        <div class="subsection">
+          <h3>Personal Identification Information</h3>
+          <ul class="list">
+            <li>Full name and profile photo</li>
+            <li>Email address and phone number</li>
+            <li>Account username and password (encrypted)</li>
+            <li>Government-issued ID (for service providers, where required)</li>
+          </ul>
+        </div>
+
+        <div class="subsection">
+          <h3>Location Data</h3>
+          <p>With your permission, we collect real-time and historical location data to enable core features such as matching you with nearby movers, tracking service progress, and delivering location-relevant content. You may disable location access in your device settings, though some features may become unavailable.</p>
+        </div>
+
+        <div class="subsection">
+          <h3>Payment Information</h3>
+          <p>Payments are processed through a trusted third-party payment processor. Movbay does not store full card numbers or sensitive payment credentials on its servers. We retain only transaction references and amounts for billing records.</p>
+        </div>
+
+        <div class="subsection">
+          <h3>Device and Usage Data</h3>
+          <ul class="list">
+            <li>Device type, model, and operating system version</li>
+            <li>Unique device identifiers and IP address</li>
+            <li>App usage patterns, session duration, and crash reports</li>
+            <li>Push notification tokens</li>
+          </ul>
+        </div>
+
+        <div class="subsection">
+          <h3>User-Generated Content</h3>
+          <p>Any content you create within the App — including service listings, reviews, ratings, messages, and images — may be stored and associated with your account.</p>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="section" id="pp-3">
+        <div class="section-number">3</div>
+        <h2>How We Use Your Information</h2>
+        <p>We use the information we collect for the following purposes:</p>
+        <ul class="list">
+          <li>To create, verify, and manage your user account</li>
+          <li>To match customers with available movers and service providers</li>
+          <li>To process bookings, payments, and issue receipts</li>
+          <li>To provide real-time tracking and service updates</li>
+          <li>To personalise your experience and surface relevant listings</li>
+          <li>To send transactional emails, SMS notifications, and push alerts</li>
+          <li>To send promotional communications (only where you have consented)</li>
+          <li>To detect and prevent fraud, abuse, and unauthorised access</li>
+          <li>To conduct analytics and improve app performance and features</li>
+          <li>To comply with legal obligations and enforce our terms</li>
+        </ul>
+      </div>
+
+      <!-- 4 -->
+      <div class="section" id="pp-4">
+        <div class="section-number">4</div>
+        <h2>Sharing Your Information</h2>
+        <p>We do not sell, trade, or rent your personal information to third parties. We may share your data only in the following limited circumstances:</p>
+
+        <div class="subsection">
+          <h3>Service Providers</h3>
+          <p>We work with trusted third-party vendors for cloud hosting, analytics, payment processing, SMS/email delivery, and customer support. These partners are bound by data processing agreements and may only use your data for the services they provide to us.</p>
+        </div>
+
+        <div class="subsection">
+          <h3>Between Users</h3>
+          <p>To facilitate a booking, relevant information (such as your name, contact number, and pickup/delivery address) may be shared between a customer and their matched mover. This is limited to what is necessary for the service.</p>
+        </div>
+
+        <div class="subsection">
+          <h3>Legal Requirements</h3>
+          <p>We may disclose your information if required by law, subpoena, court order, or government request, or where necessary to protect the rights, safety, or property of Movbay or its users.</p>
+        </div>
+
+        <div class="subsection">
+          <h3>Business Transfers</h3>
+          <p>In the event of a merger, acquisition, or asset sale, user data may be transferred to the successor entity. You will be notified in advance via in-app notice or email.</p>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="section" id="pp-5">
+        <div class="section-number">5</div>
+        <h2>Data Retention</h2>
+        <p>We retain your personal data for as long as your account remains active or as required to provide our services. After account deletion, we will purge your personal data within <strong>30 days</strong>, except where retention is required by law (e.g., financial records, dispute resolution).</p>
+        <p>You may request deletion of your account and associated data at any time via Settings → Account → Delete Account, or by contacting our support team.</p>
+      </div>
+
+      <!-- 6 -->
+      <div class="section" id="pp-6">
+        <div class="section-number">6</div>
+        <h2>Data Security</h2>
+        <p>We implement industry-standard security practices to protect your information, including:</p>
+        <ul class="list">
+          <li>AES-256 encryption for data at rest</li>
+          <li>TLS 1.3 for data in transit</li>
+          <li>Role-based access control limiting staff access to your data</li>
+          <li>Regular security audits and vulnerability assessments</li>
+          <li>Secure cloud infrastructure with automated backups</li>
+        </ul>
+        <div class="highlight-box">
+          While we employ robust security measures, no system is completely impenetrable. We encourage you to use a strong password and to contact us immediately if you suspect any unauthorised access to your account.
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="section" id="pp-7">
+        <div class="section-number">7</div>
+        <h2>Your Rights</h2>
+        <p>Depending on your country or region, you may have the following rights regarding your personal data:</p>
+        <div class="tag-row">
+          <span class="tag">✓ Right to Access</span>
+          <span class="tag">✓ Right to Correct</span>
+          <span class="tag">✓ Right to Delete</span>
+          <span class="tag">✓ Right to Restrict Processing</span>
+          <span class="tag">✓ Right to Data Portability</span>
+          <span class="tag">✓ Right to Withdraw Consent</span>
+          <span class="tag">✓ Right to Object</span>
+        </div>
+        <p style="margin-top:16px;">To exercise any of these rights, contact us at <strong>privacy@movbay.com</strong>. We will respond within 30 days of receiving your request.</p>
+      </div>
+
+      <!-- 8 -->
+      <div class="section" id="pp-8">
+        <div class="section-number">8</div>
+        <h2>Children's Privacy</h2>
+        <p>Movbay is not intended for use by individuals under the age of <strong>13</strong>. We do not knowingly collect personal information from children under 13. If we discover that a child under 13 has provided us with personal data, we will delete it immediately.</p>
+        <p>If you are a parent or guardian and believe your child has used Movbay, please contact us at <strong>privacy@movbay.com</strong> so we can take appropriate action.</p>
+      </div>
+
+      <!-- 9 -->
+      <div class="section" id="pp-9">
+        <div class="section-number">9</div>
+        <h2>Third-Party Links and Services</h2>
+        <p>The Movbay app may contain links to third-party websites or integrate with external services (such as Google Maps, payment gateways, or social login providers). We are not responsible for the privacy practices of those third parties.</p>
+        <p>We encourage you to review the privacy policies of any third-party services you access through the App.</p>
+      </div>
+
+      <!-- 10 -->
+      <div class="section" id="pp-10">
+        <div class="section-number">10</div>
+        <h2>Changes to This Privacy Policy</h2>
+        <p>We may update this Privacy Policy periodically to reflect changes in our practices, technology, or legal requirements. When material changes are made, we will notify you via in-app notification or email at least <strong>7 days before</strong> the changes take effect.</p>
+        <p>Your continued use of the App after the effective date constitutes your acceptance of the revised Privacy Policy.</p>
+      </div>
+
+      <!-- 11 -->
+      <div class="section" id="pp-11">
+        <div class="section-number">11</div>
+        <h2>Contact Us</h2>
+        <p>If you have questions, concerns, or requests regarding this Privacy Policy or how we handle your data, please reach out to us.</p>
+      </div>
+
+    </div><!-- /doc-card -->
+
+    <div class="contact-card">
+      <h3>Get in Touch</h3>
+      <p>Our team is here to help with any privacy-related concerns.</p>
+      <div class="contact-links">
+        <a href="mailto:privacy@movbay.com" class="contact-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          privacy@movbay.com
+        </a>
+        <a href="https://www.movbay.com" class="contact-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          www.movbay.com
+        </a>
+        <a href="#" class="contact-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          In-App Support
+        </a>
+      </div>
+    </div>
+
+    <div class="doc-footer">
+      <strong>Movbay Privacy Policy</strong> · Effective February 13, 2025 · Version 1.0<br/>
+      <span>For Google Play Store compliance · GDPR, COPPA, and NDPR aware</span>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!--              EULA DOCUMENT                     -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div id="eula" class="doc-panel">
+
+    <div class="toc">
+      <div class="toc-title">Table of Contents</div>
+      <div class="toc-grid">
+        <a href="#eu-1">1. Acceptance of Terms</a>
+        <a href="#eu-2">2. License Grant</a>
+        <a href="#eu-3">3. User Accounts</a>
+        <a href="#eu-4">4. Permitted Use</a>
+        <a href="#eu-5">5. Prohibited Activities</a>
+        <a href="#eu-6">6. Payments & Fees</a>
+        <a href="#eu-7">7. Service Provider Terms</a>
+        <a href="#eu-8">8. Intellectual Property</a>
+        <a href="#eu-9">9. Disclaimers</a>
+        <a href="#eu-10">10. Limitation of Liability</a>
+        <a href="#eu-11">11. Termination</a>
+        <a href="#eu-12">12. Governing Law</a>
+        <a href="#eu-13">13. Changes to Agreement</a>
+        <a href="#eu-14">14. Contact</a>
+      </div>
+    </div>
+
+    <div class="doc-card">
+
+      <!-- 1 -->
+      <div class="section" id="eu-1">
+        <div class="section-number">1</div>
+        <h2>Acceptance of Terms</h2>
+        <p>This End User License Agreement ("EULA" or "Agreement") is a legally binding contract between you ("User," "you," or "your") and <strong>Movbay</strong> ("Company," "we," "us," or "our") governing your access to and use of the Movbay mobile application and all related services.</p>
+        <p>By downloading, installing, or using the Movbay app, you confirm that you:</p>
+        <ul class="list">
+          <li>Are at least 18 years of age, or 13 years with verifiable parental consent</li>
+          <li>Have read, understood, and agree to be bound by this Agreement</li>
+          <li>Have the legal capacity to enter into a binding contract</li>
+          <li>Agree to our Privacy Policy incorporated herein by reference</li>
+        </ul>
+        <div class="highlight-box">
+          If you do not agree to these terms, do not download, install, or use the Movbay app.
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="section" id="eu-2">
+        <div class="section-number">2</div>
+        <h2>License Grant</h2>
+        <p>Subject to your compliance with this Agreement, Movbay grants you a <strong>limited, non-exclusive, non-transferable, revocable licence</strong> to:</p>
+        <ul class="list">
+          <li>Download and install one copy of the App on a compatible device you own or control</li>
+          <li>Access and use the App solely for your personal, non-commercial purposes</li>
+          <li>Access features and functionality as made available to your account tier</li>
+        </ul>
+        <p>This licence does not include any right to sublicense, sell, resell, transfer, assign, or otherwise exploit the App or its content for any commercial purpose.</p>
+      </div>
+
+      <!-- 3 -->
+      <div class="section" id="eu-3">
+        <div class="section-number">3</div>
+        <h2>User Accounts</h2>
+        <p>To use Movbay, you must register for an account. You agree to:</p>
+        <ul class="list">
+          <li>Provide accurate, current, and complete information during registration</li>
+          <li>Maintain and promptly update your account information</li>
+          <li>Keep your password confidential and not share it with any third party</li>
+          <li>Notify us immediately at <strong>support@movbay.com</strong> of any unauthorised use of your account</li>
+          <li>Accept responsibility for all activities that occur under your account</li>
+        </ul>
+        <p>Movbay reserves the right to suspend or terminate accounts that contain false information or that have been inactive for more than 12 consecutive months.</p>
+      </div>
+
+      <!-- 4 -->
+      <div class="section" id="eu-4">
+        <div class="section-number">4</div>
+        <h2>Permitted Use</h2>
+        <p>The Movbay app is designed to connect individuals and businesses seeking moving, delivery, and relocation services with vetted service providers. You may use the App to:</p>
+        <ul class="list">
+          <li>Browse and request moving or delivery services</li>
+          <li>Post listings as a service provider (subject to provider verification)</li>
+          <li>Communicate with matched service providers or customers through the in-app messaging system</li>
+          <li>Make and receive payments for completed services</li>
+          <li>Leave honest reviews and ratings for completed jobs</li>
+          <li>Manage your bookings, history, and account preferences</li>
+        </ul>
+      </div>
+
+      <!-- 5 -->
+      <div class="section" id="eu-5">
+        <div class="section-number">5</div>
+        <h2>Prohibited Activities</h2>
+        <p>You agree not to engage in any of the following prohibited activities:</p>
+        <ul class="list">
+          <li>Circumventing or attempting to bypass any security measures in the App</li>
+          <li>Reverse engineering, decompiling, or disassembling the App or its source code</li>
+          <li>Using automated bots, scrapers, or scripts to access or extract data from the App</li>
+          <li>Posting false, misleading, or fraudulent listings or reviews</li>
+          <li>Harassing, threatening, or abusing other users through the platform</li>
+          <li>Using the App to engage in any illegal activity</li>
+          <li>Infringing the intellectual property rights of Movbay or any third party</li>
+          <li>Creating multiple accounts to manipulate ratings or abuse promotions</li>
+          <li>Sharing your login credentials or account access with others</li>
+          <li>Conducting transactions outside the App to avoid platform fees ("off-platform transactions")</li>
+        </ul>
+        <p>Violation of these prohibitions may result in immediate account suspension and potential legal action.</p>
+      </div>
+
+      <!-- 6 -->
+      <div class="section" id="eu-6">
+        <div class="section-number">6</div>
+        <h2>Payments, Fees & Refunds</h2>
+
+        <div class="subsection">
+          <h3>Platform Fees</h3>
+          <p>Movbay charges a service fee on transactions completed through the platform. The applicable fee percentage is displayed during the booking process before confirmation. Fees are subject to change with 14 days' notice.</p>
+        </div>
+
+        <div class="subsection">
+          <h3>Payment Processing</h3>
+          <p>All payments are processed through our third-party payment provider. By making a payment, you agree to their terms of service. Movbay is not liable for payment processor errors or delays.</p>
+        </div>
+
+        <div class="subsection">
+          <h3>Refunds & Disputes</h3>
+          <p>Refund eligibility depends on the circumstances of the cancellation and whether the service was rendered. Disputes must be raised within <strong>48 hours</strong> of service completion via Settings → Help → Raise a Dispute. Movbay's decision on disputes is final.</p>
+        </div>
+
+        <div class="subsection">
+          <h3>In-App Purchases & Subscriptions</h3>
+          <p>If Movbay offers premium features, subscriptions are billed in advance on a recurring cycle. You may cancel at any time, and access continues until the end of the current billing period. No pro-rata refunds are provided for partial billing periods.</p>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="section" id="eu-7">
+        <div class="section-number">7</div>
+        <h2>Service Provider Terms</h2>
+        <p>If you register as a service provider on Movbay, additional terms apply:</p>
+        <ul class="list">
+          <li>You must complete identity verification before accepting jobs</li>
+          <li>You are an independent contractor, not an employee of Movbay</li>
+          <li>You are solely responsible for the quality, safety, and completion of your services</li>
+          <li>You must maintain all legally required licences and insurance for your operations</li>
+          <li>You agree that Movbay may display your ratings and reviews publicly on the platform</li>
+          <li>Movbay may suspend or remove your listing if your rating falls below the minimum threshold</li>
+        </ul>
+        <div class="highlight-box">
+          Movbay acts solely as an intermediary platform. We do not employ service providers and are not responsible for the quality or outcome of any service rendered.
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="section" id="eu-8">
+        <div class="section-number">8</div>
+        <h2>Intellectual Property</h2>
+        <p>All intellectual property rights in and to the Movbay app — including but not limited to the name, logo, design, code, user interface, graphics, and content — are and shall remain the exclusive property of Movbay.</p>
+        <p>You are granted no ownership rights by this Agreement. Any feedback, suggestions, or ideas you provide regarding the App may be used by Movbay without compensation or attribution.</p>
+        <p>You retain ownership of content you submit (e.g., photos of your listing), but grant Movbay a non-exclusive, worldwide, royalty-free licence to use, display, and reproduce such content within the App and for marketing purposes.</p>
+      </div>
+
+      <!-- 9 -->
+      <div class="section" id="eu-9">
+        <div class="section-number">9</div>
+        <h2>Disclaimers</h2>
+        <p>The Movbay app is provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis. To the fullest extent permitted by law, Movbay disclaims all warranties, express or implied, including but not limited to:</p>
+        <ul class="list">
+          <li>Warranties of merchantability or fitness for a particular purpose</li>
+          <li>Warranties that the App will be uninterrupted, error-free, or secure</li>
+          <li>Warranties regarding the accuracy, reliability, or completeness of any content</li>
+          <li>Warranties regarding the conduct or quality of service providers listed on the platform</li>
+        </ul>
+      </div>
+
+      <!-- 10 -->
+      <div class="section" id="eu-10">
+        <div class="section-number">10</div>
+        <h2>Limitation of Liability</h2>
+        <p>To the maximum extent permitted by applicable law, Movbay and its officers, directors, employees, and agents shall not be liable for any:</p>
+        <ul class="list">
+          <li>Indirect, incidental, special, or consequential damages</li>
+          <li>Loss of data, profits, revenue, or business opportunities</li>
+          <li>Damages arising from your use of or inability to use the App</li>
+          <li>Damages arising from the actions or omissions of any service provider</li>
+          <li>Damages from unauthorised access to or alteration of your data</li>
+        </ul>
+        <p>In any event, our total cumulative liability to you shall not exceed the amount you paid to Movbay in the <strong>90 days preceding the claim</strong>.</p>
+      </div>
+
+      <!-- 11 -->
+      <div class="section" id="eu-11">
+        <div class="section-number">11</div>
+        <h2>Termination</h2>
+        <p>This Agreement is effective until terminated. Movbay may immediately suspend or terminate your access to the App, without prior notice or liability, if:</p>
+        <ul class="list">
+          <li>You breach any provision of this Agreement</li>
+          <li>We are required to do so by law or a regulatory authority</li>
+          <li>We choose to discontinue the App or any of its services</li>
+        </ul>
+        <p>You may terminate this Agreement at any time by deleting the App and closing your account. Upon termination, all licences granted to you under this Agreement will immediately cease.</p>
+      </div>
+
+      <!-- 12 -->
+      <div class="section" id="eu-12">
+        <div class="section-number">12</div>
+        <h2>Governing Law & Dispute Resolution</h2>
+        <p>This Agreement shall be governed by and construed in accordance with the laws of the <strong>Federal Republic of Nigeria</strong>, without regard to its conflict of law principles.</p>
+        <p>Any dispute, controversy, or claim arising out of or in connection with this Agreement shall first be attempted to be resolved through good-faith negotiation. If unresolved within 30 days, the dispute shall be referred to binding arbitration under the Arbitration and Conciliation Act of Nigeria.</p>
+        <p>Nothing in this clause prevents either party from seeking urgent injunctive or equitable relief from a competent court.</p>
+      </div>
+
+      <!-- 13 -->
+      <div class="section" id="eu-13">
+        <div class="section-number">13</div>
+        <h2>Changes to This Agreement</h2>
+        <p>We reserve the right to modify this EULA at any time. When we make material changes, we will notify you via in-app notification or email at least <strong>7 days before</strong> the changes take effect.</p>
+        <p>Your continued use of the App after the effective date of any revised Agreement constitutes your acceptance of those changes. If you do not agree, you must stop using the App before the effective date.</p>
+      </div>
+
+      <!-- 14 -->
+      <div class="section" id="eu-14">
+        <div class="section-number">14</div>
+        <h2>Contact & Legal Notices</h2>
+        <p>All legal notices, questions, or concerns regarding this Agreement should be directed to:</p>
+      </div>
+
+    </div><!-- /doc-card -->
+
+    <div class="contact-card">
+      <h3>Legal & Compliance</h3>
+      <p>For EULA-related queries, account issues, or formal legal notices.</p>
+      <div class="contact-links">
+        <a href="mailto:movbay.services@gmail.com" class="contact-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          movbay.services@gmail.com
+        </a>
+      </div>
+    </div>
+
+    <div class="doc-footer">
+      <strong>Movbay EULA</strong> · Effective February 13, 2025 · Version 1.0<br/>
+      <span>For Google Play Store compliance · Governed by Nigerian Law</span>
+    </div>
+  </div>
+
+</div><!-- /content-wrapper -->
+
+<script>
+  function switchTab(tabId, btn) {
+    // Hide all panels
+    document.querySelectorAll('.doc-panel').forEach(p => p.classList.remove('active'));
+    // Deactivate all buttons
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    // Activate selected
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+    // Scroll to content
+    document.querySelector('.content-wrapper').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+</script>
+
+</body>
+</html>
